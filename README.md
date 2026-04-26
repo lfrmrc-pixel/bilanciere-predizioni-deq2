@@ -67,6 +67,8 @@ Marcelino, L.F. (2026). *Il Bilanciere Quantistico: Geometria dell'egemonia e tr
 
 DOI/ASIN: [to be added upon KDP publication]
 
+**Repository:** https://github.com/lfrmrc-pixel/bilanciere-predizioni-deq2
+
 ---
 
 *This repository is public and immutable from the publication date forward. Only `status` and `evaluation_date` fields in `predictions.csv` are updated post-publication; all other fields are frozen.*
