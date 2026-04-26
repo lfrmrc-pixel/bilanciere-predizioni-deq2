@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+vdem_data.csv
+checkpoints/
+.DS_Store
