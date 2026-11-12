@@ -91,36 +91,45 @@ def load_vdem_index(country_code: str, year: int = None):
 # ─── Valutazione predizioni numeriche ─────────────────────────────────────────
 
 def evaluate_numeric_predictions(rows):
-    """Valuta le predizioni che hanno dati automatizzabili."""
+    """Valuta le predizioni che hanno dati automatizzabili.
+
+    Tocca solo le predizioni ancora 'pendente'. ID secondo il testo del libro
+    (cap. 11); la corrispondenza con il registro di aprile 2026 è nella colonna
+    id_registro_2026_04 di predictions.csv.
+    """
+    status = {r['id']: r['status'] for r in rows}
     results = {}
+    today = date.today()
 
-    # U2/U3 — Quota dollaro IMF COFER
+    # U2 — Quota dollaro IMF COFER: < 55% al Q4 2027 e < 52% al Q4 2030
+    # (predizione unica con due checkpoint, stessa convenzione di C3)
     dollar_share = fetch_imf_cofer_dollar_share()
-    if dollar_share is not None:
+    if dollar_share is not None and status.get('U2') == 'pendente':
         print(f"  [IMF COFER] Quota dollaro corrente: {dollar_share:.1%}")
-        today = date.today()
-        # U2: < 55% entro Q4 2027
-        if today >= date(2027, 12, 31):
-            results['U2'] = 'true' if dollar_share < 0.55 else 'false'
-        # U3: < 52% entro Q4 2030
         if today >= date(2030, 12, 31):
-            results['U3'] = 'true' if dollar_share < 0.52 else 'false'
+            results['U2'] = 'vera' if dollar_share < 0.52 else 'falsa'
+        elif today >= date(2027, 12, 31) and dollar_share >= 0.55:
+            results['U2'] = 'falsa'
 
-    # U1 — V-Dem USA
-    vdem_usa = load_vdem_index('USA')
-    if vdem_usa is not None:
-        print(f"  [V-Dem USA] Indice liberal democracy: {vdem_usa:.3f}")
-        results['U1'] = 'true' if vdem_usa < 0.55 else 'false'
+    # U1 — V-Dem USA, anno 2026 (report aprile 2027)
+    vdem_usa = load_vdem_index('USA', 2026)
+    if vdem_usa is not None and status.get('U1') == 'pendente':
+        print(f"  [V-Dem USA 2026] Indice liberal democracy: {vdem_usa:.3f}")
+        results['U1'] = 'vera' if vdem_usa < 0.55 else 'falsa'
 
-    # B3 — V-Dem Brasile
-    vdem_bra = load_vdem_index('BRA')
-    if vdem_bra is not None:
-        print(f"  [V-Dem BRA] Indice liberal democracy: {vdem_bra:.3f}")
-        results['B3'] = 'true' if vdem_bra > 0.65 else 'false'
+    # B3 — V-Dem Brasile, anno 2027 (report 2028); ramo attivo dopo B1 vera
+    vdem_bra = load_vdem_index('BRA', 2027)
+    if vdem_bra is not None and status.get('B3') == 'pendente':
+        print(f"  [V-Dem BRA 2027] Indice liberal democracy: {vdem_bra:.3f}")
+        results['B3'] = 'vera' if vdem_bra > 0.65 else 'falsa'
 
     return results
 
 # ─── Report ───────────────────────────────────────────────────────────────────
+
+# Stati del registro (cap. 11 §11.5): pendente / vera / falsa / nulla;
+# 'falsa_di_fatto' = scadenza formale futura, esito già determinato.
+SYMBOLS = {'pendente': '⏳', 'vera': '✅', 'falsa': '❌', 'falsa_di_fatto': '❌', 'nulla': '∅'}
 
 def print_report(rows, evaluated=None):
     evaluated = evaluated or {}
@@ -138,18 +147,28 @@ def print_report(rows, evaluated=None):
         print(f"── {actor} ──")
         for p in preds:
             pid = p['id']
-            status = evaluated.get(pid, p['status']) or 'pending'
-            symbol = {'pending': '⏳', 'true': '✅', 'false': '❌'}.get(status, '?')
+            status = evaluated.get(pid, p['status']) or 'pendente'
+            symbol = SYMBOLS.get(status, '?')
             print(f"  {symbol} {pid}: {p['prediction_it'][:70]}")
             print(f"     Scadenza: {p['deadline']} | p={p['probability']} | {p['falsification_type']}")
         print()
 
     # Sommario
-    statuses = [evaluated.get(r['id'], r['status']) or 'pending' for r in rows]
-    pending = statuses.count('pending')
-    true_count = statuses.count('true')
-    false_count = statuses.count('false')
-    print(f"Sommario: {len(rows)} totali | {true_count} vere | {false_count} false | {pending} pendenti")
+    for serie in sorted({r.get('serie', '1') for r in rows}):
+        sub = [r for r in rows if r.get('serie', '1') == serie]
+        st = [evaluated.get(r['id'], r['status']) or 'pendente' for r in sub]
+        print(f"Serie {serie}: {len(sub)} totali | {st.count('vera')} vere | "
+              f"{st.count('falsa')} false | {st.count('falsa_di_fatto')} false di fatto | "
+              f"{st.count('nulla')} nulle | {st.count('pendente')} pendenti")
+        scores = []
+        for r in sub:
+            try:
+                scores.append(float(r.get('brier', '')))
+            except ValueError:
+                pass
+        if scores:
+            print(f"  Brier medio sulle decise (n={len(scores)}): {sum(scores)/len(scores):.3f} "
+                  f"(riferimento p=0,5: 0,250)")
     print()
 
 # ─── Checkpoint log ───────────────────────────────────────────────────────────
