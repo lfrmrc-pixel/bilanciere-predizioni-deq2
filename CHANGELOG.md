@@ -15,7 +15,13 @@ Con questo aggiornamento `predictions.csv` riprende ID, enunciati, soglie, scade
 - **Niente è stato cancellato.** La versione di aprile resta nella storia git e, identica byte per byte, in `archive/`:
   - `archive/predictions-2026-04-26.csv`, SHA-256 `bfea32532b281eef7d80d193b13fae1a4833291ce24d5ba840efd587ec580229`, uguale a `git show 2f465b9:predictions.csv`;
   - `archive/README-2026-04-26.md`, SHA-256 `3db196f5d616c9e0555105997ce7f94d4f037d556fcec23bd4b8dee977fd103d`, uguale a `git show 2f465b9:README.md`.
-- **Ogni riga del nuovo CSV dichiara la sua origine.** La colonna `id_registro_2026_04` dà l'ID di aprile, `registered_in_repo` la data in cui la formulazione è entrata nel repository e `notes` le differenze rispetto ad aprile.
+  - Gli SHA-256 valgono per i file con fine riga LF, come sono salvati in git. Su Windows con `core.autocrlf=true` i file vengono estratti con CRLF e l'hash cambia. Un controllo che non dipende dalle impostazioni di checkout è `git diff 2f465b9:predictions.csv HEAD:archive/predictions-2026-04-26.csv`, che non stampa nulla. In alternativa si confrontano gli hash dei blob git con `git rev-parse <commit>:<file>`: `e5114e8204e22e3869e084b46963cf7f07ca00b5` per il CSV e `a4feb162c3910399ab495b5e58cf41438807ee5b` per il README, identici in `2f465b9` e in `archive/`.
+- **Ogni riga del nuovo CSV dichiara la sua origine.**
+  - `id_registro_2026_04` dà l'ID di aprile.
+  - `registered_in_repo` dà la data in cui l'**ID** è entrato per la prima volta nel repository (26/04/2026, oppure 12/11/2026 per U5 e per la seconda serie).
+  - `text_aligned_on` dà la data in cui è entrato il **testo attuale** (12/11/2026 per tutte le righe della prima serie, perché sono state ritrascritte dal libro).
+  - `fields_changed_vs_2026_04` elenca i campi che differiscono dalla riga di aprile. È calcolata con un confronto automatico fra i due CSV, quindi segnala anche le differenze solo di forma (per esempio «locale» diventato «locale (parametro Φ)»). Le differenze di sostanza sono nella tabella del §2 e nella colonna `notes`.
+  - Nessun testo attuale è da considerare pre-registrato ad aprile: per questo c'è `archive/`.
 - **Cosa prova il repository.** Il timestamp git di aprile prova la pre-registrazione solo della versione di aprile. Per le varianti del libro (U5, la clausola di *void* di C2, la finestra di U3, le definizioni operative di B2 e B4) la prova è il libro, non questo repository.
 
 ### 2. Differenze fra il registro di aprile 2026 e il testo del libro
@@ -79,6 +85,7 @@ Abbiamo aggiunto le dodici predizioni della seconda serie, formulate il 12/11/20
 ### 7. Altre modifiche
 
 - `README.md`: titolo del libro corretto in *Il Bilanciere Strategico* (il «Bilanciere Quantistico» resta il nome dell'archetipo DEQ² del Brasile, cap. 9). Abbiamo corretto anche due affermazioni del README di aprile: «registrate alla data di pubblicazione», mentre il libro esce dopo B1, C1 e C4, e «immutabile», mentre questo aggiornamento cambia campi diversi dallo stato. Abbiamo aggiunto la spiegazione del calendario e del punteggio di Brier.
+- `README.md`: tolta la dicitura «Collana Nuovi Orizonti, Vol. 4» del README di aprile, che non è confermata dai metadati del libro; ISBN/ASIN restano da aggiungere.
 - `check_predictions.py`: allineato ai nuovi ID (il checkpoint COFER del 52% è ora parte di U2), agli stati in italiano (`vera`, `falsa`, `falsa_di_fatto`, `nulla`) e al Brier medio per serie. Aggiorna solo le predizioni ancora pendenti.
 
 ### 8. Regola da qui in avanti

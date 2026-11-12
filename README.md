@@ -64,12 +64,15 @@ Gli enunciati completi, le soglie, le fonti, i criteri di *void*, gli esiti e le
   - `prediction_it`, `threshold`, `deadline`, `data_source`, `probability`: enunciato, soglia, scadenza, fonte e probabilità;
   - `falsification_type`, `falsification_consequence`: tipo di falsificazione e sua conseguenza;
   - `void_criterion`;
-  - `formulated`, `registered_in_repo`: data di formulazione e data di ingresso nel repository;
+  - `formulated`: data di formulazione;
+  - `registered_in_repo`: data in cui l'ID è entrato per la prima volta nel repository;
+  - `text_aligned_on`: data in cui è entrato il testo attuale;
+  - `fields_changed_vs_2026_04`: campi che differiscono dalla versione di aprile;
   - `status`, `evaluation_date`, `outcome_it`, `outcome_sources`: stato, data di valutazione, esito e fonti (URL);
   - `brier`, `persistence_baseline`: punteggio di Brier e confronto con la persistenza;
   - `notes`.
 - `postmortem/`: le analisi delle predizioni decise (per ora B1).
-- `archive/`: la versione di aprile 2026 del CSV e del README, identica byte per byte al commit `2f465b9`.
+- `archive/`: la versione di aprile 2026 del CSV e del README, identica al commit `2f465b9`. Per verificarlo: `git diff 2f465b9:predictions.csv HEAD:archive/predictions-2026-04-26.csv` non deve stampare nulla.
 - `CHANGELOG.md`: tutte le modifiche, con data e motivo, comprese le differenze fra il registro di aprile e il testo stampato.
 - `check_predictions.py`: verifica automatica delle predizioni con dati scaricabili (IMF COFER per U2; V-Dem per U1 e B3, con il CSV V-Dem da scaricare a mano in `vdem_data.csv`).
 - `checkpoints/`: i log dei checkpoint, prodotti dallo script.
@@ -87,10 +90,13 @@ Gli enunciati completi, le soglie, le fonti, i criteri di *void*, gli esiti e le
 - **meta-stima**: il fallimento impone la revisione del modulo corrispondente (per esempio ζ_Sol per U4);
 - **strutturale**: il fallimento impone di ripensare l'apparato teorico corrispondente.
 
-Le predizioni strutturali della prima serie sono **sei**: U5, C2, B4, G1, G2, G3. Non sono indipendenti, perché B4 e G2 dipendono da B1 in rami opposti, quindi il test congiunto si legge per rami. Con B1 vera, il ramo attivo comprende U5, C2, G1, G2 e G3, mentre B4 è nulla. La regola dichiarata nel libro prima degli esiti (§11.6, «Criterio di demarcazione») è questa:
+Le predizioni strutturali della prima serie sono **sei**: U5, C2, B4, G1, G2, G3. Non sono indipendenti: B4 e G2 dipendono da B1 in rami opposti, e C2 dipende dai suoi tre antecedenti. Il test congiunto si legge quindi per rami. Con B1 vera, B4 è nulla e restano in gioco U5, C2, G1, G2 e G3.
 
-- il fallimento di almeno **due strutturali non condizionali** (U5, C2, G1, G3) impone la revisione del nucleo teorico, cioè della forma di T_s^(2),sys;
-- il fallimento di sole predizioni locali impone una ricalibrazione parametrica.
+La regola è riportata come la formula il libro, prima degli esiti (cap. 11 §11.6, «Criterio di demarcazione»):
+
+> Il fallimento di almeno due predizioni strutturali *non-condizionali* impone la revisione del nucleo teorico (la forma di T_s^(2),sys); il fallimento di sole predizioni locali impone ricalibrazione parametrica (protocolli App. C); il fallimento delle predizioni meta impone la revisione del modulo specifico corrispondente (es. ζ_Sol per U4).
+
+Il libro non elenca quali strutturali siano «non-condizionali». Il registro non lo stabilisce ora, dopo gli esiti: la questione è rinviata al rapporto del 31/03/2027, che la dichiarerà nel `CHANGELOG.md`.
 
 ## Calendario degli aggiornamenti
 
