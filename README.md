@@ -8,8 +8,9 @@ Registro pubblico delle predizioni datate del libro ***Il Bilanciere Strategico.
 
 | Serie | Totale | Vere | False | False di fatto | Nulle | Pendenti | Brier medio delle decise |
 |---|---|---|---|---|---|---|---|
-| 1 (cap. 11, §11.2–11.3) | 16 | 1 (B1) | 1 (C1) | 1 (C4) | 1 (B4) | 12 | 0,352 (n = 3) |
-| 2 (cap. 11, §11.10) | 12 | — | — | — | — | 12 | — |
+| 1 (cap. 11, §11.2–11.3; decise in App. E, §E.1) | 16 | 1 (B1) | 1 (C1) | 1 (C4) | 1 (B4) | 12 | 0,352 (n = 3) |
+| 2 (cap. 11, §11.6) | 12 | — | — | — | — | 12 | — |
+| 3 (cap. 11, §11.7) | 3 | — | — | — | — | 3 | — |
 
 Il post-mortem di B1 (elezioni brasiliane 2026) è in [`postmortem/B1-2026-11.md`](postmortem/B1-2026-11.md).
 
@@ -92,7 +93,7 @@ Gli enunciati completi, le soglie, le fonti, i criteri di *void*, gli esiti e le
 
 Le predizioni strutturali della prima serie sono **sei**: U5, C2, B4, G1, G2, G3. Non sono indipendenti: B4 e G2 dipendono da B1 in rami opposti, e C2 dipende dai suoi tre antecedenti. Il test congiunto si legge quindi per rami. Con B1 vera, B4 è nulla e restano in gioco U5, C2, G1, G2 e G3.
 
-La regola è riportata come la formula il libro, prima degli esiti (cap. 11 §11.6, «Criterio di demarcazione»):
+La regola è riportata come la formula il libro, prima degli esiti (cap. 11 §11.5, «Criterio di demarcazione»):
 
 > Il fallimento di almeno due predizioni strutturali *non-condizionali* impone la revisione del nucleo teorico (la forma di T_s^(2),sys); il fallimento di sole predizioni locali impone ricalibrazione parametrica (protocolli App. C); il fallimento delle predizioni meta impone la revisione del modulo specifico corrispondente (es. ζ_Sol per U4).
 
@@ -102,7 +103,7 @@ Il libro non elenca quali strutturali siano «non-condizionali». Il registro no
 
 | Quando | Cosa |
 |---|---|
-| **31 marzo di ogni anno** (primo: 31/03/2027) | **Rapporto annuale di aggiornamento** (cap. 11 §11.5; cap. 13): stato di ciascuna predizione, aggiornamento bayesiano delle probabilità, eventuali correzioni alla teoria classificate come locali, parametriche o strutturali |
+| **31 marzo di ogni anno** (primo: 31/03/2027) | **Rapporto annuale di aggiornamento** (cap. 11 §11.4; cap. 13): stato di ciascuna predizione, aggiornamento bayesiano delle probabilità, eventuali correzioni alla teoria classificate come locali, parametriche o strutturali |
 | Trimestrale | Log dei checkpoint con la re-stima delle probabilità soggettive, in `checkpoints/` |
 | A ogni evento decisivo | Registrazione dell'esito, con le fonti, entro la scadenza dichiarata e post-mortem delle predizioni decise |
 | 30/11/2027 | Verifica del *void* di C2: se entro il Q4 2027 non sono attivi almeno due dei tre antecedenti, C2 è nulla |
@@ -129,7 +130,7 @@ Al 12/11/2026:
 | **Media** | | | **0,352** |
 | Media delle sole chiuse formalmente (B1, C1) | | | 0,283 |
 
-Con tre casi questi numeri non sostengono alcuna conclusione statistica. C1 e C4 misurano la stessa variabile (Ω della Cina) e sono quindi un solo errore contato due volte. La diagnosi del libro (cap. 11, §11.9) è che l'inversione dei prezzi del 2026 viene da uno shock esterno di costo (σ esogena), non da un calo di Ω. La predizione N-C2 della seconda serie mette alla prova questa diagnosi.
+Con tre casi questi numeri non sostengono alcuna conclusione statistica. C1 e C4 misurano la stessa variabile (Ω della Cina) e sono quindi un solo errore contato due volte. La diagnosi del libro (App. E, §E.3) è che l'inversione dei prezzi del 2026 viene da uno shock esterno di costo (σ esogena), non da un calo di Ω. La predizione N-C2 della seconda serie mette alla prova questa diagnosi.
 
 **Confronto con la persistenza.** Per distinguere la capacità predittiva dalla semplice continuazione del trend, il registro confronta ogni predizione con un previsore di persistenza. Questo previsore assume che continui lo stato osservato alla data di formulazione e assegna 0,5 quando lo stato osservato è un pareggio statistico. Il confronto è nella colonna `persistence_baseline`:
 
@@ -140,7 +141,7 @@ Per le predizioni pendenti la frequenza di base sarà stimata nel rapporto del 3
 
 ## Regola di modifica
 
-Le formulazioni (enunciato, soglia, scadenza, fonte, probabilità, tipo, criterio di *void*) sono congelate alla versione del 12/11/2026. Fa fede il testo del libro (cap. 11 §11.5). Da qui in avanti cambiano solo i campi di esito, e ogni modifica viene annotata in `CHANGELOG.md`. La versione di aprile 2026 resta consultabile in `archive/` e nella storia git, che non viene riscritta.
+Le formulazioni (enunciato, soglia, scadenza, fonte, probabilità, tipo, criterio di *void*) sono congelate alla versione del 12/11/2026. Fa fede il testo del libro (cap. 11 §11.4). Da qui in avanti cambiano solo i campi di esito, e ogni modifica viene annotata in `CHANGELOG.md`. La versione di aprile 2026 resta consultabile in `archive/` e nella storia git, che non viene riscritta.
 
 ## Uso dello script
 
