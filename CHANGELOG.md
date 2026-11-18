@@ -9,7 +9,7 @@ Ogni modifica al registro è annotata qui, con data e motivo. La storia git non 
 ### 1. Nuova numerazione del libro
 L'edizione del 18/11/2026 de *Il Bilanciere Strategico* è stata riorganizzata: il cap. 11 contiene solo le predizioni aperte; le quattro decise (B1, C1, C4, B4), la predizione meta e il bilancio sono nella nuova Appendice E «Bilancio delle previsioni». I rimandi di README e `postmortem/B1-2026-11.md` sono aggiornati alla nuova numerazione (§11.4 protocollo e pre-registrazione, §11.5 criterio di demarcazione, §11.6 seconda serie, §11.7 terza serie, App. E §E.1–E.4).
 
-### 2. Rimandi interni corretti nel testo di quattro predizioni
+### 2. Rimandi interni corretti nel testo di sei predizioni
 Nel testo di alcune predizioni comparivano numeri di sezione del libro sbagliati o inesistenti. Sono indicazioni di pagina, non parti della previsione: enunciati, soglie, scadenze, probabilità e criteri di *void* non cambiano.
 
 | ID | Campo | Prima | Dopo |
@@ -18,6 +18,9 @@ Nel testo di alcune predizioni comparivano numeri di sezione del libro sbagliati
 | C3 | falsification_consequence | Cap. 8.6 | Cap. 8 §8.7 |
 | G2 | prediction_it | Cap. 9 §9.0 | Cap. 9 §9.1 |
 | G3 | falsification_type | Cap. 8.0 | Cap. 8 §8.1 |
+| U4 | falsification_consequence | Cap. 6.6 | Cap. 6 §6.7 |
+| U5 | falsification_type | Cap. 7 §7.8 | Cap. 7 §7.10 |
+| B4 | falsification_type, falsification_consequence | Cap. 7.3 | Cap. 7 §7.4 |
 
 Nel libro sono stati corretti allo stesso modo i rimandi delle derivazioni di N-U*, N-C*, N-B* e N-M* («tabella di sintesi», «sintesi», «§Perché…»), che puntavano a sezioni eliminate o senza numero; quei testi non sono nel CSV.
 
@@ -26,7 +29,7 @@ Aggiunte tre predizioni formulate il 18/11/2026 (cap. 11 §11.7): T-UE1 (crescit
 
 ### 4. Testo di C1 e B1 allineato al libro
 
-Il campo `prediction_it` di C1 e B1 differiva solo nella forma dal testo stampato (App. E, §E.1). Ora coincide parola per parola; il contenuto non cambia (`text_aligned_on` = 2026-11-18).
+Il CSV resta una trascrizione in testo semplice del libro: i simboli matematici sono scritti per esteso (per esempio `Phi_USA`, `T_s^(2),sys`), quindi il confronto con il libro è di contenuto, non di caratteri. Il campo `prediction_it` di C1 e B1 differiva solo nella forma dal testo stampato (App. E, §E.1). Ora coincide parola per parola; il contenuto non cambia (`text_aligned_on` = 2026-11-18).
 
 | ID | Prima | Dopo |
 |---|---|---|
